@@ -1,0 +1,1155 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    line-height: 1.6;
+}
+
+@font-face {
+    font-family: 'bernoru';
+    src: url('Fonts/bernoru-blackultraexpanded.otf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'LeagueSpartan';
+    src: url('Fonts/LeagueSpartan-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* NAVBAR */
+/* ===== DESKTOP NAVBAR ===== */
+.navbar {
+    background: #2f5142;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+}
+
+.logo {
+    height: 45px;
+}
+
+.brand-name {
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* Desktop navigation links */
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    position: relative;
+    font-family: 'LeagueSpartan';
+}
+
+/* Hover underline effect */
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0;
+    height: 2px;
+    background-color: #eac12f;
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* HEADER */
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 40px;
+    background: #2f5142;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    position: relative;
+    z-index: 1000;
+}
+
+/* LOGO */
+.logo {
+    align-items: center;
+}
+
+.logo img {
+    height: 60px;
+}
+
+/* NAV LINKS (DESKTOP) */
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    position: relative;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #eac12f;
+    transition: 0.3s;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* MENU BUTTON (HIDDEN ON DESKTOP) */
+.menu-btn {
+    display: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: #eac12f;
+}
+
+/* ------------------ MOBILE ------------------ */
+@media (max-width: 768px) {
+
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        width: 100%;
+        background: #2f5142;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        /* animation setup */
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transform: translateY(-10px);
+
+        transition:
+            max-height 0.4s ease,
+            opacity 0.3s ease,
+            transform 0.3s ease;
+    }
+
+    .nav-links a {
+        color: white;
+        padding: 14px 0;
+        font-size: 18px;
+    }
+
+    /* WHEN MENU OPENS */
+    .nav-links.active {
+        max-height: 300px;
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+/* FOOTER */
+.site-footer {
+    background-color: #2f5142;
+    color: #ffffff;
+    padding: 60px 0 20px;
+    font-size: 15px;
+}
+
+.site-footer h4,
+.site-footer h5 {
+    color: #eac12f;
+    margin-bottom: 15px;
+}
+
+.footer-logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.footer-box p {
+    color: #e0e0e0;
+    width: 80%;
+    line-height: 1.6;
+}
+
+/* Links */
+.footer-links {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li {
+    margin-bottom: 8px;
+}
+
+.footer-links a {
+    color: #e0e0e0;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-links a:hover {
+    color: #eac12f;
+}
+
+.social-icon {
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    color: white;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.social-icon svg {
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
+}
+
+.social-icon:hover {
+    transform: scale(1.15);
+}
+
+/* Brand hover colors */
+.social-icon.instagram:hover {
+    color: #E1306C;
+}
+
+.social-icon.whatsapp:hover {
+    color: #25D366;
+}
+
+.social-icon.tiktok:hover {
+    color: #00F2EA;
+}
+
+/* WhatsApp Button */
+.footer-btn {
+    display: inline-block;
+    margin-top: 10px;
+    background-color: #eac12f;
+    color: #2f5142;
+    padding: 8px 18px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.footer-btn:hover {
+    background-color: #d4a81a;
+    /* slightly darker on hover */
+    color: #fff;
+    transform: translateY(-3px);
+    /* subtle lift effect */
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Bottom */
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    margin-top: 30px;
+    padding-top: 15px;
+    font-size: 14px;
+    color: #ccc;
+}
+
+
+
+
+
+/* INDEX PAGE SECTION */
+
+/* HERO SECTION */
+
+/* Hero container */
+.hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 0 20px;
+    position: relative;
+    overflow: hidden;
+    /* ensures video doesn't overflow */
+}
+
+/* Background Video */
+.hero-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* cover the entire hero section */
+    z-index: -1;
+    /* behind everything */
+}
+
+/* Dark overlay on video */
+.hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    /* semi-transparent black overlay */
+    z-index: 0;
+}
+
+/* Headline */
+.hero h1 {
+    font-size: 1.9rem;
+    font-weight: 300;
+    font-family: bernoru;
+    margin-bottom: 20px;
+    z-index: 1;
+    /* above video */
+}
+
+/* Paragraph */
+.hero p {
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+    z-index: 1;
+    font-family: 'LeagueSpartan';
+}
+
+/* Button styling */
+.hero .btn {
+    background-color: #eac12f;
+    color: #2f5142;
+    border: none;
+    border-radius: 50px;
+    padding: 15px 35px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    font-family: 'LeagueSpartan';
+    text-decoration: none;
+    z-index: 1;
+    /* above video */
+    transition: all 0.3s ease;
+}
+
+.hero .btn:hover {
+    background-color: #d4a81a;
+    color: #fff;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .hero p {
+        font-size: 1.1rem;
+    }
+
+    .hero .btn {
+        padding: 12px 25px;
+        font-size: 1rem;
+    }
+}
+
+/* UPCOMING TRIPS SECTION */
+
+.upcoming-trips {
+    padding: 50px 0;
+    background: #2f5142;
+}
+
+/* SECTION TITLE */
+.upcoming-trips h2 {
+    color: #eac12f;
+    margin-bottom: 30px;
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: bold;
+    font-family: 'bernoru';
+}
+
+/* TRIP CARDS CONTAINER */
+.upcoming-trips .container {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    /* allow horizontal scroll */
+    scroll-snap-type: x mandatory;
+    padding-bottom: 15px;
+}
+
+
+/* For Firefox */
+.upcoming-trips .container {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(172, 165, 165, 0.4) rgba(0, 0, 0, 0.1);
+    /* thumb / track */
+}
+
+.upcoming-trips .container {
+    -ms-overflow-style: auto;
+    /* IE */
+    scrollbar-width: thin;
+    /* Firefox */
+}
+
+/* INDIVIDUAL TRIP CARD */
+.trip-card {
+    flex: 0 0 300px;
+    /* default card width */
+    scroll-snap-align: start;
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.trip-card:hover {
+    transform: translateY(-5px);
+}
+
+/* IMAGE CONTAINER */
+.trip-img {
+    position: relative;
+    height: 250px;
+    /* taller images */
+    overflow: hidden;
+}
+
+/* IMAGES */
+.trip-img img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+/* DEFAULT AND HOVER IMAGE */
+.img-default {
+    opacity: 1;
+}
+
+.img-hover {
+    opacity: 0;
+}
+
+/* SWAP IMAGES ON HOVER */
+.trip-card:hover .img-default {
+    opacity: 0;
+}
+
+.trip-card:hover .img-hover {
+    opacity: 1;
+    transform: scale(1.05);
+}
+
+/* CARD BODY */
+.trip-body {
+    padding: 15px;
+    text-align: center;
+}
+
+.trip-body h5 {
+    color: #2f5142;
+    margin-bottom: 10px;
+    font-family: 'bernoru';
+    font-size: 1rem;
+}
+
+.trip-body h6 {
+    font-size: 0.9rem;
+    color: #555;
+    font-weight: 500;
+}
+
+.trip-body .btn {
+    background: #eac12f;
+    color: #2f5142;
+    border-radius: 30px;
+    padding: 8px 18px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.trip-body .btn:hover {
+    background: #2f5142;
+    color: white;
+}
+
+/* RESPONSIVE: 1.5 cards on mobile */
+@media (max-width: 768px) {
+    .trip-card {
+        flex: 0 0 50%;
+        /* 1.5 cards visible */
+    }
+}
+
+
+
+
+
+/* CALL TO ACTION (CTA) */
+/* CTA SECTION */
+/* CTA SECTION */
+.cta-section {
+    background: url('images/background.jpg') center/cover no-repeat;
+    color: #fff;
+    text-align: center;
+    padding: 80px 20px;
+    position: relative;
+    overflow: hidden;
+    font-family: 'Arial', sans-serif;
+}
+
+/* subtle overlay for readability */
+.cta-section::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(47, 81, 66, 0.7);
+    /* semi-transparent dark green overlay */
+    z-index: 0;
+}
+
+.cta-container {
+    position: relative;
+    /* stay above the overlay */
+    z-index: 1;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.cta-section h2 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+    color: #eac12f;
+    font-family: 'bernoru';
+}
+
+.cta-section p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    color: #eac12f;
+}
+
+.cta-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.cta-btn {
+    padding: 12px 25px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+.email-btn {
+    background: #eac12f;
+    color: #2f5142;
+}
+
+.email-btn:hover {
+    background: #a08520;
+    color: #2f5142;
+    transform: scale(1.05);
+}
+
+.whatsapp-btn {
+    background: #22b257;
+    color: #fff;
+}
+
+.whatsapp-btn:hover {
+    background: #1c8040;
+    transform: scale(1.05);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .cta-section h2 {
+        font-size: 2rem;
+    }
+
+    .cta-buttons {
+        flex-direction: column;
+    }
+}
+
+
+
+
+
+
+
+/* CONTACT FORM SECTION */
+.contact-form {
+    background-color: #2f5142;
+    /* matches your destinations/nav */
+    color: white;
+    padding: 60px 20px;
+    font-family: 'Times New Roman', serif;
+}
+
+.contact-form h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #eac12f;
+    /* accent color */
+    margin-bottom: 40px;
+    text-align: center;
+    font-family: 'Bernoru';
+}
+
+/* Form container */
+.contact-form form {
+    max-width: 600px;
+    /* center and limit width */
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Input fields and textarea */
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 15px 20px;
+    border-radius: 8px;
+    border: none;
+    font-size: 1rem;
+    font-family: 'Times New Roman', serif;
+    resize: none;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: 2px solid #eac12f;
+    /* highlight on focus */
+}
+
+/* Textarea specific */
+.contact-form textarea {
+    min-height: 150px;
+}
+
+/* Submit button */
+.contact-form button {
+    background-color: #eac12f;
+    color: #2f5142;
+    border: none;
+    padding: 15px;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+.contact-form button:hover {
+    background-color: #d4a520;
+    transform: translateY(-3px);
+}
+
+
+
+
+
+/* ABOUT PAGE SECTION */
+/* ABOUT HERO */
+.about-hero {
+    background: #eac12f0d;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.about-hero h1 {
+    font-size: 3rem;
+    color: #2f5142;
+    font-weight: bold;
+    margin-bottom: 20px;
+    font-family: 'bernoru';
+}
+
+.about-hero p {
+    font-size: 1.3rem;
+    margin-bottom: 30px;
+    color: #2f5142;
+    font-family: 'LeagueSpartan';
+}
+
+.story-image img {
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* Our Story: image on the left */
+.about-story .row {
+    flex-direction: row-reverse;
+}
+
+
+.services-image img {
+    width: 100%;
+    max-width: 900px;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.services-image-right img {
+    width: 100%;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+
+.why-image img {
+    width: 100%;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+}
+
+
+
+
+
+
+/* STORY SECTION */
+.about-story {
+    padding: 60px 20px;
+    background: #eac12f0d;
+    padding: 60px 20px;
+
+}
+
+.about-story h2 {
+    color: #2f5142;
+    font-size: 2.5rem;
+    font-weight: bold;
+    font-family: 'bernoru';
+}
+
+.about-story p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    font-family: 'LeagueSpartan';
+}
+
+/* SERVICES */
+.about-services {
+    background: #eac12f0d;
+    padding: 60px 20px;
+}
+
+.about-services h2 {
+    font-weight: bold;
+    color: #eac12f;
+    font-family: 'bernoru';
+}
+
+.service-card h5 {
+    font-weight: 600;
+    margin-bottom: 10px;
+    font-family: 'LeagueSpartan';
+}
+
+.service-card p {
+    font-size: 1rem;
+    color: #555;
+    font-family: 'LeagueSpartan';
+}
+
+/* TEAM */
+.about-team h2 {
+    font-weight: bold;
+    color: #eac12f;
+    font-family: 'bernoru';
+}
+
+.about-team img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+}
+
+.about-team img:hover {
+    transform: scale(1.05);
+    transition: transform 0.3s ease;
+}
+
+.about-team h5 {
+    margin-top: 10px;
+    font-weight: 600;
+    font-family: 'LeagueSpartan';
+}
+
+/* WHY US SECTION */
+.why-us {
+    background: #2f5142;
+    /* dark green background */
+    color: white;
+    padding: 60px 20px;
+}
+
+.why-us h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #eac12f;
+    /* yellow title */
+    margin-bottom: 50px;
+    font-family: 'bernoru';
+}
+
+/* CARDS */
+.why-card {
+    background: white;
+    color: #2f5142;
+    padding: 30px 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.why-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+}
+
+/* ICON */
+.why-card .icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px auto;
+}
+
+.why-card .icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* TITLE AND TEXT */
+.why-card h4 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    font-weight: 600;
+    font-family: 'LeagueSpartan';
+}
+
+.why-card p {
+    font-size: 1rem;
+    color: #555;
+    font-family: 'LeagueSpartan';
+}
+
+/* REVIEWS SECTION */
+.reviews {
+    background: #2f5142;
+    /* golden background */
+    padding: 60px 20px;
+}
+
+.reviews h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #eac12f;
+    margin-bottom: 50px;
+    font-family: 'bernoru';
+}
+
+/* REVIEW CARDS */
+.review-card {
+    background: white;
+    color: #2f5142;
+    padding: 30px 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.review-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+.review-card p {
+    font-size: 1rem;
+    margin-bottom: 15px;
+    font-style: italic;
+    font-family: 'LeagueSpartan';
+}
+
+.review-card h5 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-top: 10px;
+    font-family: 'LeagueSpartan';
+}
+
+
+
+
+
+
+
+/* PACKAGES PAGE SECTION*/
+/* HEADER */
+/* PAGE HEADER */
+.page-header {
+    background: linear-gradient(#365c4b);
+    color: #fff;
+    padding: 100px 20px;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    font-family: 'Arial', sans-serif;
+}
+
+.page-header h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    position: relative;
+    display: inline-block;
+    font-family: 'bernoru';
+    color: #eac12f;
+}
+
+.page-header h1::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: #eac12f;
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+.page-header p {
+    font-size: 1.2rem;
+    color: #eac12f;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+    font-family: 'LeagueSpartan';
+}
+
+/* Optional: subtle background pattern (like clouds or travel map) */
+.page-header::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('images/RasMuhamed.jpeg') no-repeat center;
+    background-size: cover;
+    opacity: 0.05;
+    /* very subtle */
+    z-index: 0;
+}
+
+.page-header h1,
+.page-header p {
+    position: relative;
+    z-index: 1;
+}
+
+
+/* PACKAGES SECTION */
+.packages {
+    background: #f4f4f4;
+    padding: 60px 20px;
+}
+
+
+
+/* CARD STYLING */
+.package-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    margin: 5px;
+    height: auto;
+}
+
+.package-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+/* IMAGE SWAP */
+.package-img {
+    position: relative;
+    height: 300px;
+    /* image container height */
+}
+
+.package-img img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    top: 0;
+    left: 0;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+/* default image visible */
+.img-default {
+    opacity: 1;
+}
+
+/* hover image hidden initially */
+.img-hover {
+    opacity: 0;
+}
+
+/* hover swap */
+.package-card:hover .img-default {
+    opacity: 0;
+}
+
+.package-card:hover .img-hover {
+    opacity: 1;
+    transform: scale(1.05);
+    /* slight zoom */
+}
+
+/* CARD CONTENT */
+.package-body {
+    padding: 20px;
+    text-align: center;
+}
+
+.package-body h4 {
+    font-size: 1.2rem;
+    color: #2f5142;
+    margin-bottom: 10px;
+    font-family: 'bernoru';
+}
+
+.package-body p {
+    font-size: 0.95rem;
+    color: #555;
+    margin-bottom: 15px;
+    font-family: 'LeagueSpartan';
+}
+
+.package-body .btn {
+    background: #eac12f;
+    color: #2f5142;
+    padding: 10px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.package-body .btn:hover {
+    background: #2f5142;
+    color: white;
+}
+
+/* Adjust for smaller screens */
+/* Mobile adjustments */
+@media (max-width: 576px) {
+    .packages .col-md-6 {
+        flex: 0 0 49%;
+        max-width: 49%;
+        /* slightly wider to fill more space */
+    }
+
+    /* Make the card smaller in height */
+    .package-card {
+        height: auto;
+        min-height: 250px;
+        /* adjust to make card shorter but not too small */
+    }
+
+    .package-img {
+        height: 140px;
+        /* shorter image height */
+    }
+
+    .package-body {
+        padding: 8px 10px;
+        /* smaller padding */
+    }
+
+    .package-body h4 {
+        font-size: 15px;
+        /* smaller title */
+    }
+
+    .package-body p {
+        font-size: 12px;
+        /* smaller text */
+    }
+
+    .package-body .btn {
+        padding: 5px 12px;
+        /* smaller button */
+        font-size: 13px;
+    }
+}

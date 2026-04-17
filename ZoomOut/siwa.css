@@ -1,0 +1,433 @@
+@font-face {
+    font-family: 'bernoru';
+    src: url('Fonts/bernoru-blackultraexpanded.otf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'LeagueSpartan';
+    src: url('Fonts/LeagueSpartan-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+
+/* ===== OVERVIEW ===== */
+.trip-hero-overlay h5 {
+    bottom: 10px;
+    color: #8a8984;
+}
+
+.trip-hero-overlay h4 {
+    font-weight: 'LeagueSpartan';
+    color: #2f5142;
+}
+
+.trip-hero-overlay h1 {
+    font-family: 'bernoru';
+    color: #2f5142;
+}
+
+.trip-overview {
+    background: rgba(47, 81, 66, 0.06);
+    border-radius: 18px;
+    padding: 30px;
+    margin-bottom: 40px;
+}
+
+
+
+.overview-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    font-weight: 500;
+}
+
+
+
+.price {
+    display: inline-block;
+    background-color: transparent;
+    /* no button-like background */
+    color: #2f5142;
+    /* gold for emphasis */
+    font-weight: 700;
+    font-size: 1.3rem;
+    /* bigger than normal text */
+    letter-spacing: 0.5px;
+    padding: 0;
+    /* no padding like a button */
+    margin: 0 0 15px 0;
+    /* small spacing below */
+    text-align: left;
+    /* align naturally */
+}
+
+.check {
+    color: #2f5142;
+    /* green checkmark */
+    font-weight: 700;
+    margin-right: 8px;
+    font-family: 'LeagueSpartana';
+}
+
+
+
+
+
+/* BOOK BUTTON */
+.book-btn {
+    background-color: #2f5142;
+    /* green */
+    color: #eac12f;
+    /* gold text */
+    border: none;
+    padding: 14px 36px;
+    border-radius: 40px;
+    /* pill shape */
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+
+.book-btn:hover {
+    background-color: #eac12f;
+    color: #2f5142;
+}
+
+/* ===== MAIN SECTION ===== */
+.trip-main {
+    padding: 40px 4%;
+    display: flex;
+    gap: 40px;
+    flex: 1.2;
+
+}
+
+
+
+/* GALLERY */
+.trip-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.trip-gallery img {
+    width: 300px;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.trip-gallery img:hover {
+    transform: scale(0.95) rotateY(5deg) rotateX(3deg);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    filter: brightness(1.1);
+}
+
+
+/* ===== DETAILS ===== */
+/* RIGHT: details “sticks” while scrolling */
+.trip-details {
+    flex: 1;
+    /* narrower than gallery */
+    position: sticky;
+    /* makes it stick */
+    top: 20px;
+    /* distance from top of viewport */
+    align-self: start;
+    /* ensures it starts at the top of its container */
+}
+
+.trip-details details {
+    border-radius: 18px;
+    overflow: hidden;
+    background: white;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+    margin-bottom: 30px;
+}
+
+/* Summary header */
+.trip-details summary {
+    padding: 20px 24px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: 600;
+    background-color: rgba(47, 81, 66, 0.08);
+    color: #2f5142;
+    list-style: none;
+    position: relative;
+}
+
+/* Remove default marker */
+.trip-details summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Custom indicator */
+.trip-details summary::after {
+    content: "+";
+    position: absolute;
+    right: 22px;
+    font-size: 1.4rem;
+    color: #eac12f;
+}
+
+.trip-details details[open] summary::after {
+    content: "–";
+}
+
+/* Content inside dropdown */
+.trip-details ul,
+.trip-details p {
+    padding: 22px 26px;
+    line-height: 1.8;
+    font-size: 1rem;
+    color: #2f5142;
+    font-family: 'LeagueSpartana';
+}
+
+.trip-details li {
+    margin-bottom: 10px;
+}
+
+
+
+/* EACH FOOTER BOX */
+.footer-box {
+    flex: 1;
+    /* each box takes equal space */
+    min-width: 220px;
+    /* prevents boxes from being too small */
+}
+
+/* HEADINGS */
+.footer-logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.footer-box h5 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+/* LINKS */
+.footer-links {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li {
+    margin-bottom: 8px;
+}
+
+.footer-links a {
+    color: white;
+    /* gold links */
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: #eac12f;
+}
+
+/* CONTACT BUTTON */
+.footer-btn {
+    display: inline-block;
+    margin-top: 10px;
+    background-color: #eac12f;
+    /* gold button */
+    color: #2f5142;
+    /* green text */
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.footer-btn:hover {
+    background-color: #ffffff;
+    color: #2f5142;
+}
+
+/* ==============================
+   MOBILE / SMALL SCREEN - TOP GALLERY LAYOUT
+============================== */
+@media (max-width: 768px) {
+
+    /* Make main section stack vertically */
+    .trip-main {
+        flex-direction: column;
+        /* gallery on top, content below */
+        gap: 20px;
+        padding: 20px 4%;
+    }
+
+    /* GALLERY: horizontal scroll, one image at a time */
+    .trip-gallery {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 10px;
+        -webkit-overflow-scrolling: touch;
+        /* smooth scroll on mobile */
+        padding-bottom: 10px;
+    }
+
+    .trip-gallery img {
+        flex: 0 0 100%;
+        /* full width of container */
+        scroll-snap-align: center;
+        height: 300px;
+        /* adjust for mobile */
+        object-fit: cover;
+        border-radius: 10px;
+    }
+
+    /* DETAILS: normal flow below gallery */
+    .trip-details {
+        position: relative;
+        /* disable sticky on mobile */
+        top: 0;
+    }
+}
+
+/* WHY ZOOM OUT> */
+/* CARD */
+.zoomout-card {
+    background-color: #2f5142;
+    /* green background */
+    border-radius: 20px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+    padding: 40px 30px;
+    max-width: 80%;
+    /* narrower */
+    min-height: 500px;
+    /* taller */
+    margin: 40px auto;
+    color: #fff;
+    /* text white for contrast */
+}
+
+/* WHY ZOOMOUT */
+.why-zoomout h3 {
+    color: #eac12f;
+    /* gold heading */
+    margin-bottom: 12px;
+    font-size: 1.5rem;
+}
+
+.why-zoomout p {
+    color: #fff;
+    /* white text */
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* REVIEWS */
+.reviews-container h4 {
+    color: #eac12f;
+    margin-top: 25px;
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+.reviews {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 15px;
+    padding-bottom: 10px;
+    height: 250px;
+    -webkit-overflow-scrolling: touch;
+}
+
+.review {
+    flex: 0 0 100%;
+    /* show one at a time */
+    scroll-snap-align: start;
+    background-color: #eaeaea;
+    /* white bubble */
+    color: #2f5142;
+    /* text dark for contrast */
+    border-radius: 20px;
+    padding: 20px 25px;
+    min-width: 100%;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+/* Speech bubble effect */
+.review::after {
+    position: absolute;
+    bottom: -10px;
+    left: 20px;
+    width: 0;
+    height: 0;
+    border: 10px solid transparent;
+    border-top-color: #ffffff;
+    /* same as review background */
+}
+
+/* Username and stars */
+.review .username {
+    display: block;
+    margin-top: 12px;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.review .stars {
+    color: #eac12f;
+    display: block;
+    margin-top: 5px;
+    font-size: 1.5rem;
+}
+
+/* DESKTOP SCROLLBAR */
+@media (min-width: 769px) {
+    .reviews {
+        scrollbar-width: thin;
+        /* Firefox */
+        scrollbar-color: rgba(172, 165, 165, 0.4) rgba(0, 0, 0, 0.1);
+        /* thumb / track */
+    }
+
+    .reviews::-webkit-scrollbar {
+        height: 8px;
+        /* horizontal scrollbar */
+    }
+
+    .reviews::-webkit-scrollbar-track {
+        background: #2f5142;
+        /* track slightly transparent */
+        border-radius: 10px;
+    }
+
+    .reviews::-webkit-scrollbar-thumb {
+        background-color: rgba(0, 0, 0, 0.4);
+        /* thumb slightly transparent */
+        border-radius: 10px;
+    }
+}
+
+
+/* MOBILE ADJUSTMENTS */
+@media (max-width: 768px) {
+    .review {
+        min-width: 90%;
+    }
+}
